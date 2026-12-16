@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diário de Bordo — Viagem Santa Catarina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Cabeçalho -->
+    <header class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">🚗 Diário de Bordo • Santa Catarina</span>
+        <button id="theme-toggle" class="theme-btn" type="button">🌙 Modo Escuro</button>
+      </div>
+      <h1>Roteiro de Viagem</h1>
+      <p>Acompanhe suas paradas, navegue pelo Waze e visualize o mapa oficial do Google My Maps integrado.</p>
+    </header>
+
+    <!-- Navegação entre Dias -->
+    <nav class="tabs-nav" aria-label="Dias da viagem">
+      <button class="tab-btn active" data-target="dia1" type="button">
+        <span class="tab-icon">🌅</span>
+        <div class="tab-text">
+          <strong>Dia 1</strong>
+          <small>SP ➔ Blumenau</small>
+        </div>
+      </button>
+
+      <button class="tab-btn" data-target="dia2" type="button">
+        <span class="tab-icon">🌊</span>
+        <div class="tab-text">
+          <strong>Dia 2</strong>
+          <small>Brusque ➔ Sul</small>
+        </div>
+      </button>
+
+      <button class="tab-btn" data-target="dia3" type="button">
+        <span class="tab-icon">🌄</span>
+        <div class="tab-text">
+          <strong>Dia 3</strong>
+          <small>Sul ➔ Mafra</small>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ================= CONTEÚDO DIA 1 ================= -->
+    <section id="tab-dia1" class="tab-content active">
+      <!-- Mapa Embutido Oficial Visível Diretamente -->
+      <div class="mymaps-container">
+        <div class="mymaps-header">
+          <span>📍 Google My Maps Oficial (Dia 1)</span>
+          <a href="https://www.google.com/maps/d/viewer?mid=1fa3uoTgs2LMzyfFL6RplUGoYOMOjKJA" target="_blank" rel="noopener">Abrir em Tela Cheia ↗</a>
+        </div>
+        <iframe 
+          src="https://www.google.com/maps/d/embed?mid=1fa3uoTgs2LMzyfFL6RplUGoYOMOjKJA&hl=pt-BR" 
+          loading="lazy" 
+          title="Mapa SC Dia 1">
+        </iframe>
+      </div>
+
+      <!-- Barra de Progresso -->
+      <div class="progress-card">
+        <div class="progress-header">
+          <span>Progresso do Dia 1</span>
+          <span id="progress-text-dia1" class="progress-badge">0 concluídas</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill-dia1"></div>
+        </div>
+      </div>
+
+      <!-- Lista de Paradas - Dia 1 -->
+      <div class="timeline" id="timeline-dia1">
+        <article class="stop-card" data-day="dia1" data-stop="1A">
+          <div class="stop-marker">A</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Saída • SP</span>
+              <h2 class="stop-title">R. Benedito Pereira Rodrigues, 521</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Itapecerica da Serra - SP (-23.7056361, -46.822092)</p>
+          <p class="stop-desc">Ponto de partida da viagem rumo ao Sul pela Rodovia Régis Bittencourt (BR-116).</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-23.7056361,-46.822092" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-23.7056361,-46.822092&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia1" data-stop="1B">
+          <div class="stop-marker">B</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Parada na Estrada</span>
+              <h2 class="stop-title">Graal Ouro Verde</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Rod. Régis Bittencourt, km 442 - Registro, SP (-24.4760135, -47.8280888)</p>
+          <p class="stop-desc">Parada estratégica no Vale do Ribeira para café, banheiros e abastecimento.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-24.4760135,-47.8280888" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-24.4760135,-47.8280888&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia1" data-stop="1C">
+          <div class="stop-marker">C</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Abastecimento • PR</span>
+              <h2 class="stop-title">Posto Ipiranga</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Região de Curitiba - PR (-25.6751291, -49.1512055)</p>
+          <p class="stop-desc">Parada rápida na região metropolitana de Curitiba antes de seguir para Santa Catarina.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-25.6751291,-49.1512055" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-25.6751291,-49.1512055&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia1" data-stop="1D">
+          <div class="stop-marker">D</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Suprimentos • SC</span>
+              <h2 class="stop-title">Fort Atacadista | São Bento do Sul</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Rua Jorge Zipperer, 151 - São Bento do Sul - SC (-26.2518132, -49.3762599)</p>
+          <p class="stop-desc">Chegada ao Planalto Norte catarinense para compras rápidas de água e lanches.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-26.2518132,-49.3762599" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-26.2518132,-49.3762599&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia1" data-stop="1E">
+          <div class="stop-marker">E</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Passeio</span>
+              <h2 class="stop-title">Praça Jardim dos Imigrantes</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 R. Paulo Müler - Centro, São Bento do Sul - SC (-26.2480278, -49.3813514)</p>
+          <p class="stop-desc">Praça central arborizada em frente à Igreja Matriz. Ótima para esticar as pernas e tirar fotos.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-26.2480278,-49.3813514" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-26.2480278,-49.3813514&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia1" data-stop="1F">
+          <div class="stop-marker">F</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Mirante</span>
+              <h2 class="stop-title">Mirante Vereador Luiz Hilgenstieler</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 São Bento do Sul - SC (-26.2456126, -49.3824889)</p>
+          <p class="stop-desc">Ponto panorâmico incluído no roteiro do Dia 1 em São Bento do Sul.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-26.2456126,-49.3824889" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-26.2456126,-49.3824889&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia1" data-stop="1G">
+          <div class="stop-marker">G</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Alimentação / Shopping</span>
+              <h2 class="stop-title">Partage Jaraguá do Sul</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Av. Getúlio Vargas, 268 - Centro, Jaraguá do Sul - SC (-26.4796672, -49.0851432)</p>
+          <p class="stop-desc">Parada estruturada após descer a serra para almoço ou café.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-26.4796672,-49.0851432" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-26.4796672,-49.0851432&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia1" data-stop="1H">
+          <div class="stop-marker">H</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Mirante</span>
+              <h2 class="stop-title">Pico Malwee Parque</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Barra do Rio do Cerro, Jaraguá do Sul - SC (-26.5245286, -49.1482706)</p>
+          <p class="stop-desc">Vista panorâmica incrível da região (Atenção: fecha às 18h30).</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-26.5245286,-49.1482706" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-26.5245286,-49.1482706&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia1" data-stop="1I">
+          <div class="stop-marker">I</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Vale Europeu</span>
+              <h2 class="stop-title">L34 Komprão Koch Atacadista - Timbó</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 R. Mal. Deodoro da Fonseca, 800 - Timbó, SC (-26.8181564, -49.2698231)</p>
+          <p class="stop-desc">Passagem por Timbó antes do trecho final até Blumenau.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-26.8181564,-49.2698231" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-26.8181564,-49.2698231&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia1" data-stop="1J">
+          <div class="stop-marker">J</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Hospedagem</span>
+              <h2 class="stop-title">Villano Hotel</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 R. Mariana Bronnemann, 162 - Velha, Blumenau - SC (-26.9148545, -49.0834033)</p>
+          <p class="stop-desc">Check-in e descanso em Blumenau, próximo ao Parque Vila Germânica.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-26.9148545,-49.0834033" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-26.9148545,-49.0834033&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia1" data-stop="1K">
+          <div class="stop-marker">K</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Destino Final • Dia 1</span>
+              <h2 class="stop-title">GoldMen Business Blumenau</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Blumenau - SC (-26.9168518, -49.0651187)</p>
+          <p class="stop-desc">Ponto final registrado no Dia 1 em Blumenau conforme o CSV.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-26.9168518,-49.0651187" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-26.9168518,-49.0651187&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+      </div>
+
+      <button class="btn-add-stop" data-day="dia1" type="button">➕ Adicionar Nova Parada ou Posto no Dia 1</button>
+    </section>
+
+    <!-- ================= CONTEÚDO DIA 2 ================= -->
+    <section id="tab-dia2" class="tab-content">
+      <!-- Mapa Embutido Oficial Visível Diretamente -->
+      <div class="mymaps-container">
+        <div class="mymaps-header">
+          <span>📍 Google My Maps Oficial (Dia 2)</span>
+          <a href="https://www.google.com/maps/d/viewer?mid=178Ow7S_lmB4OQEC5rw1-WUQe4jrvbWQ" target="_blank" rel="noopener">Abrir em Tela Cheia ↗</a>
+        </div>
+        <iframe 
+          src="https://www.google.com/maps/d/embed?mid=178Ow7S_lmB4OQEC5rw1-WUQe4jrvbWQ&hl=pt-BR" 
+          loading="lazy" 
+          title="Mapa SC Dia 2">
+        </iframe>
+      </div>
+
+      <!-- Barra de Progresso -->
+      <div class="progress-card">
+        <div class="progress-header">
+          <span>Progresso do Dia 2</span>
+          <span id="progress-text-dia2" class="progress-badge">0 concluídas</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill-dia2"></div>
+        </div>
+      </div>
+
+      <!-- Lista de Paradas - Dia 2 -->
+      <div class="timeline" id="timeline-dia2">
+        <article class="stop-card" data-day="dia2" data-stop="2A">
+          <div class="stop-marker">1</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Parada • Dia 2</span>
+              <h2 class="stop-title">Havan Brusque</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Brusque (-27.0995278, -48.9068745)</p>
+          <p class="stop-desc">Ponto registrado no CSV do Dia 2.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-27.0995278,-48.9068745" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-27.0995278,-48.9068745&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia2" data-stop="2B">
+          <div class="stop-marker">2</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Parada • Dia 2</span>
+              <h2 class="stop-title">Ponto 5</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Ponto 5 (-27.2592157, -48.7223897)</p>
+          <p class="stop-desc">Ponto registrado no CSV do Dia 2.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-27.2592157,-48.7223897" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-27.2592157,-48.7223897&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia2" data-stop="2C">
+          <div class="stop-marker">3</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Parada • Dia 2</span>
+              <h2 class="stop-title">Havan Palhoça 2</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Palhoça (-27.6601136, -48.6792424)</p>
+          <p class="stop-desc">Ponto registrado no CSV do Dia 2.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-27.6601136,-48.6792424" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-27.6601136,-48.6792424&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia2" data-stop="2D">
+          <div class="stop-marker">4</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Parada • Dia 2</span>
+              <h2 class="stop-title">Nova Veneza</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Nova Veneza (-28.6370799, -49.5011016)</p>
+          <p class="stop-desc">Ponto registrado no CSV do Dia 2.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-28.6370799,-49.5011016" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-28.6370799,-49.5011016&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia2" data-stop="2E">
+          <div class="stop-marker">5</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Destino Final • Dia 2</span>
+              <h2 class="stop-title">R. João Café Filho, 50</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 R. João Café Filho, 50 (-29.3025682, -49.703104)</p>
+          <p class="stop-desc">Ponto final registrado no CSV do Dia 2.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-29.3025682,-49.703104" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-29.3025682,-49.703104&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+      </div>
+
+      <button class="btn-add-stop" data-day="dia2" type="button">➕ Adicionar Nova Parada ou Posto no Dia 2</button>
+    </section>
+
+    <!-- ================= CONTEÚDO DIA 3 ================= -->
+    <section id="tab-dia3" class="tab-content">
+      <!-- Mapa Embutido Oficial Visível Diretamente -->
+      <div class="mymaps-container">
+        <div class="mymaps-header">
+          <span>📍 Google My Maps Oficial (Dia 3)</span>
+          <a href="https://www.google.com/maps/d/viewer?mid=1nyDusnhQPrs_Gd6X0MlyiT7q7uDlEoE" target="_blank" rel="noopener">Abrir em Tela Cheia ↗</a>
+        </div>
+        <iframe 
+          src="https://www.google.com/maps/d/embed?mid=1nyDusnhQPrs_Gd6X0MlyiT7q7uDlEoE&hl=pt-BR" 
+          loading="lazy" 
+          title="Mapa SC Dia 3">
+        </iframe>
+      </div>
+
+      <!-- Barra de Progresso -->
+      <div class="progress-card">
+        <div class="progress-header">
+          <span>Progresso do Dia 3</span>
+          <span id="progress-text-dia3" class="progress-badge">0 concluídas</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill-dia3"></div>
+        </div>
+      </div>
+
+      <!-- Lista de Paradas - Dia 3 -->
+      <div class="timeline" id="timeline-dia3">
+        <article class="stop-card" data-day="dia3" data-stop="3A">
+          <div class="stop-marker">1</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Saída • Dia 3</span>
+              <h2 class="stop-title">R. João Café Filho, 50</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 R. João Café Filho, 50 (-29.3025682, -49.703104)</p>
+          <p class="stop-desc">Ponto registrado no CSV do Dia 3.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-29.3025682,-49.703104" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-29.3025682,-49.703104&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia3" data-stop="3B">
+          <div class="stop-marker">2</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Parada • Dia 3</span>
+              <h2 class="stop-title">Tri Hotel & Flat Caxias</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Caxias do Sul (-29.1700145, -51.179836)</p>
+          <p class="stop-desc">Ponto registrado no CSV do Dia 3.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-29.1700145,-51.179836" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-29.1700145,-51.179836&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia3" data-stop="3C">
+          <div class="stop-marker">3</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Parada • Dia 3</span>
+              <h2 class="stop-title">Praça Garibaldi</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Garibaldi (-28.8577668, -51.2833858)</p>
+          <p class="stop-desc">Ponto registrado no CSV do Dia 3.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-28.8577668,-51.2833858" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-28.8577668,-51.2833858&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia3" data-stop="3D">
+          <div class="stop-marker">4</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Parada • Dia 3</span>
+              <h2 class="stop-title">Fort Atacadista - Lages</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Lages - SC (-27.814198, -50.33823)</p>
+          <p class="stop-desc">Ponto registrado no CSV do Dia 3.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-27.814198,-50.33823" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-27.814198,-50.33823&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia3" data-stop="3E">
+          <div class="stop-marker">5</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Parada • Dia 3</span>
+              <h2 class="stop-title">Cantina Marqueze | Restaurante & Lanchonete</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Rota do Dia 3 (-26.960549, -50.4147265)</p>
+          <p class="stop-desc">Ponto registrado no CSV do Dia 3.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-26.960549,-50.4147265" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-26.960549,-50.4147265&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+
+        <article class="stop-card" data-day="dia3" data-stop="3F">
+          <div class="stop-marker">6</div>
+          <div class="stop-header">
+            <div>
+              <span class="stop-tag">Destino Final • Dia 3</span>
+              <h2 class="stop-title">Mafra</h2>
+            </div>
+            <div class="card-controls">
+              <button class="check-btn" type="button">✓ Concluir</button>
+              <button class="delete-btn" type="button" title="Remover parada">🗑️</button>
+            </div>
+          </div>
+          <p class="stop-address">📍 Mafra - SC (-26.1155584, -49.8104671)</p>
+          <p class="stop-desc">Ponto final registrado no CSV do Dia 3.</p>
+          <textarea class="stop-memo" placeholder="✏️ Anotação rápida..."></textarea>
+          <div class="actions">
+            <a class="btn btn-gmaps" href="https://www.google.com/maps/search/?api=1&query=-26.1155584,-49.8104671" target="_blank" rel="noopener">🗺️ Google Maps</a>
+            <a class="btn btn-waze" href="https://waze.com/ul?ll=-26.1155584,-49.8104671&navigate=yes" target="_blank" rel="noopener">🚙 Ir com Waze</a>
+          </div>
+        </article>
+      </div>
+
+      <button class="btn-add-stop" data-day="dia3" type="button">➕ Adicionar Nova Parada ou Posto no Dia 3</button>
+    </section>
+
+    <footer>
+      <p>Tudo salvo automaticamente neste navegador • Boa viagem! 🛣️✨</p>
+    </footer>
+  </div>
+
+  <!-- Modal para Adicionar Nova Parada -->
+  <div id="add-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>➕ Adicionar Nova Parada</h3>
+      <form id="add-stop-form">
+        <input type="hidden" id="modal-day">
+        <label>
+          <span>Nome do Local / Posto *</span>
+          <input type="text" id="stop-name" required placeholder="Ex: Posto Shell BR-101">
+        </label>
+        <label>
+          <span>Categoria / Tag</span>
+          <input type="text" id="stop-tag" placeholder="Ex: Abastecimento, Café, Mirante">
+        </label>
+        <label>
+          <span>Cidade ou Endereço (usado no Waze e Maps) *</span>
+          <input type="text" id="stop-address" required placeholder="Ex: Rodovia BR-101, Itapema - SC">
+        </label>
+        <label>
+          <span>Observação</span>
+          <input type="text" id="stop-desc" placeholder="Ex: Parada para abastecer e calibrar pneus">
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal" class="btn-cancel">Cancelar</button>
+          <button type="submit" class="btn-save">Salvar no Roteiro</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
